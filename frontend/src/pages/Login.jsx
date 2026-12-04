@@ -37,8 +37,8 @@ export default function Login({ onLogin }) {
             <ThunderboltOutlined />
           </div>
           <div>
-            <div className="brand-title">HM 智能工单</div>
-            <div className="brand-sub">Agent Harness</div>
+            <div className="brand-title">蛤蟆工单</div>
+            <div className="brand-sub">Hama Ticket · Agent Harness</div>
           </div>
         </div>
         <h1>
