@@ -1,9 +1,21 @@
-# HM 智能工单 · Agent Harness 复刻实现
+# 蛤蟆工单 · Hama Ticket
 
-对黑马《基于 Agent Harness 的智能工单项目》的完整工程复刻：**工单进来页面立刻返回，五个 Agent 在后台靠消息总线接力，把「业务线分类 + 问题类别 + 置信度 + 推荐方案 + 安抚话术」写回工单 AI 卡片，客服一键采纳即自动派单**；已关单的工单则走「闭环判定 → 经验沉淀 / 分类话术」链路，沉淀回知识库参与下一轮检索。
+**An Agent-Harness-Based Intelligent Ticketing Platform**｜基于 Agent Harness 的智能工单平台
+
+工单进来页面立刻返回，五个 Agent 在后台靠消息总线接力，把「业务线分类 + 问题类别 + 置信度 + 推荐方案 + 安抚话术」写回工单 AI 卡片，客服一键采纳即自动派单；已关单的工单则走「闭环判定 → 经验沉淀 / 分类话术」链路，沉淀回知识库参与下一轮检索。
 
 - 业务背景、五个 Agent、双链路、三路混合检索、GraphRAG 本体、技能热更新、数据飞轮与微调、四存储分层，逐条对应原文（见下方「与原文的功能对照」）。
-- 后端 FastAPI + SQLAlchemy，Agent 层独立可拆分，前端 React + Ant Design，全部可本地零中间件跑通（SQLite + 内存总线 + 内存向量 + SQLite 镜像图），也可一键 Docker Compose 起四存储与三容器。
+- 后端 FastAPI + SQLAlchemy，Agent 层独立可拆分（LangGraph 单一 spec 派生），前端 React + Ant Design；既可本地零中间件跑通（SQLite + 内存总线 + 内存向量 + SQLite 镜像图），也可 Docker Compose 一键起四存储与三容器。
+
+| 项 | 内容 |
+|---|---|
+| 项目名 | **蛤蟆工单**（英文 **Hama Ticket**） |
+| 仓库 | <https://github.com/Gamesome666/hama-ticket> |
+| 技术栈 | FastAPI · SQLAlchemy · LangGraph · Kafka / Redis / Neo4j / Milvus · React 18 + AntD 5 |
+| 形态 | A 单机零依赖（全部自动降级）／ B 五中间件全真 + 三容器 |
+| 验证 | `pytest -q` 全绿；`e2e_check` / `e2e_closure` 两条真 LLM 链路 ALL PASS（见 §6） |
+
+> **命名说明**：项目叫「蛤蟆工单 / Hama Ticket」。代码里沿用历史前缀 `HM_`（环境变量）、库名 `hm_ticket`、容器名 `hm-ticket-*`，与「蛤蟆 / Hama」同源，此处保留不改 —— 改前缀会牵动 `.env`、compose 与 `common/config.py`，没有收益。
 
 > **让 AI agent 接手改代码？先读 [AGENTS.md](AGENTS.md)** —— 里面是「改这里就会坏」的 10 条铁律、加 Agent / 加 API / 加技能的 SOP，以及本机踩过的环境坑。
 
