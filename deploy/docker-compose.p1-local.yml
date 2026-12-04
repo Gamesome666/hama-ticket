@@ -1,0 +1,44 @@
+# P1 本机验证专用 compose 覆盖文件 —— 不修改 deploy/docker-compose.yml
+#
+# 为什么需要：
+#   1) 本机 3306 已被系统级 MySQL 9.3（服务名 MySQL93，my.ini 在 D:\MySQL-DB）占用，
+#      mysql 容器起不来（bind: Only one usage of each socket address）→ 宿主端口挪到 13306。
+#   2) redis 默认不发布宿主端口（只在 compose 网络内），宿主的 python 进程连不上 → 发布 6379。
+#   3) kafka 默认只有一个监听 PLAINTEXT://kafka:9092，advertised 是服务名，
+#      **宿主进程拿到的是 `kafka:9092` 会 DNS 失败** → 加一个 PLAINTEXT_HOST 监听并发布 29092。
+#      容器内继续用 kafka:9092，宿主用 127.0.0.1:29092，两边互不影响。
+#
+# 用法（显式叠两层，不改默认行为）：
+#   docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.p1-local.yml \
+#     up -d --wait --wait-timeout 240 mysql redis kafka neo4j milvus
+#
+# 验证：
+#   docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.p1-local.yml ps
+#   mysql -h 127.0.0.1 -P 13306 -uroot -phm_root_2026 -e "select version()"
+#   redis-cli -h 127.0.0.1 ping
+#   # kafka 从宿主：
+#   docker exec hm-ticket-kafka-1 /opt/kafka/bin/kafka-topics.sh --bootstrap-server 127.0.0.1:29092 --list
+#
+# 注意：!override 需要 compose >= 2.24.4（本机 v2.39.2-desktop.1 满足）。
+services:
+  mysql:
+    ports: !override
+      - "13306:3306"
+
+  redis:
+    ports: !override
+      - "16379:6379"
+    # 为什么不是 6379：本机 6379 已被另一个 Redis（v7.0.15，run_id ee503b57…，
+    # 属于同机其它项目）占用，且它以 WSL2 端口代理形式存在、不出现在
+    # Get-NetTCPConnection 的 Listen 列表里 —— 直接发布 6379 会「连上了但不是我们的实例」。
+    # 宿主进程一律用 127.0.0.1:16379；容器内仍用服务名 redis:6379。
+
+  kafka:
+    ports: !override
+      - "9092:9092"   # 容器内 PLAINTEXT
+      - "29092:29092" # 宿主 PLAINTEXT_HOST
+    environment:
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093,PLAINTEXT_HOST://0.0.0.0:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://127.0.0.1:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT

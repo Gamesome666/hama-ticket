@@ -1,0 +1,38 @@
+# 后端 + Agent 共用镜像（同一份代码，两种启动命令）
+FROM python:3.11-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    TZ=Asia/Shanghai \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl build-essential default-libmysqlclient-dev pkg-config \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY deploy/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+
+# 本地向量/精排模型（可选）：WITH_LOCAL_MODELS=1 时装 CPU 版 torch + sentence-transformers。
+# 默认 0 —— 镜像小、构建快；此时 HM_EMBEDDING_PROVIDER / HM_RERANK_PROVIDER 会自动走降级
+# （hash 向量 + 加权精排），链路完整但语义弱。要真模型就这样构建：
+#   docker compose -f deploy/docker-compose.yml build --build-arg WITH_LOCAL_MODELS=1 agent
+ARG WITH_LOCAL_MODELS=0
+COPY deploy/requirements-local.txt /tmp/requirements-local.txt
+RUN if [ "$WITH_LOCAL_MODELS" = "1" ]; then \
+      pip install --no-cache-dir -r /tmp/requirements-local.txt ; \
+    fi
+
+COPY common ./common
+COPY backend ./backend
+COPY agent_service ./agent_service
+COPY scripts ./scripts
+COPY ml ./ml
+COPY docs ./docs
+
+RUN mkdir -p /app/data /app/logs /app/ml/output
+
+EXPOSE 8000 8100
+CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]

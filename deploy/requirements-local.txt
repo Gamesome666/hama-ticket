@@ -1,0 +1,6 @@
+# 可选：容器内跑「真向量 + 真精排」时安装（Dockerfile.backend 的 WITH_LOCAL_MODELS=1 分支）。
+# 刻意用 CPU 版 torch：GPU 容器需要 NVIDIA Container Toolkit，本机 P1 未验证，不放进默认镜像。
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.5.1
+sentence-transformers==3.2.0

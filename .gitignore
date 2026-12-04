@@ -1,0 +1,38 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# ---- 密钥：真实 .env 永不上库，只保留 .env.example ----
+.env
+.env.local
+*.pem
+
+# ---- 运行时数据（SQLite / WAL / 向量缓存 / 日志）----
+data/
+*.db
+*.db-shm
+*.db-wal
+logs/
+
+# ---- 前端 ----
+frontend/node_modules/
+frontend/.vite/
+# frontend/dist 是需要提交的构建产物（后端直接托管）
+
+# ---- 模型与训练产物（GB 级，绝不入库）----
+ml/models/
+ml/output/
+
+# ---- 调试截图（不属于代码）----
+graph-check.png
+phase1-detail.png
+phase2-graph.png
+
+# ---- 编辑器 / 系统 ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

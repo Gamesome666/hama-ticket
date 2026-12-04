@@ -1,0 +1,39 @@
+# 运行期依赖（后端 + Agent 共用镜像）。版本与本机验证环境一致。
+# 训练侧依赖（torch/peft/trl/datasets/transformers）不进运行镜像，见 requirements-ml.txt
+
+fastapi==0.143.3
+uvicorn[standard]==0.34.0
+SQLAlchemy==2.0.36
+pydantic==2.13.5
+pydantic-settings==2.15.0
+python-multipart==0.0.20
+python-dotenv==1.0.1
+orjson==3.11.9
+
+# LLM / Agent 编排
+openai==3.31.0
+langgraph==1.2.11
+httpx==0.28.1
+
+# 存储与中间件
+pymysql==1.1.1
+cryptography==43.0.3
+redis==5.3.1
+neo4j==5.27.0
+pymilvus==2.5.3
+confluent-kafka==2.6.1
+# LangGraph SqliteSaver 走异步连接；缺了它容器里会静默降级成 MemorySaver（重启即丢 checkpoint）
+aiosqlite==0.20.0
+
+# 检索与中文处理
+numpy==1.26.4
+jieba==0.42.1
+
+# 鉴权与调度
+bcrypt==4.2.0
+passlib==1.7.4
+PyJWT==2.12.1
+APScheduler==3.11.3
+
+# 观测
+langfuse==4.15.4

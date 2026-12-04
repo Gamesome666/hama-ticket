@@ -1,0 +1,154 @@
+[IMG:https://mmbiz.qpic.cn/mmbiz_gif/OvnShhIvBxRruicKhoQQyOe0nwftRRxjibmnPZibEOX00TjymYaicayicxozn2XicR9rQoN9TQP6udWRPQt2U24Me5oA/640?wx_fmt=gif&from=appmsg]
+大家好，我是播妞！
+现在，没有比AI更火的风口了！
+火到什么程度？年薪800w的招聘岗位都冒出来了！来黑马程序员学AI大模型开发的同学，拿3w、4w月薪的比比皆是！
+而AI大模型相关岗位能给到这么高薪资，其实就是因为行业真的缺人，缺能真正干活的人！现在企业招大模型开发，早就不满足于“会调个API、跑个Demo”了，他们要的是能做Agent编排、能搭RAG、能微调部署、能扛住生产环境的工程师。
+因此，有深度的AI项目实战经验成为求职的刚需。但是，大多数求职者包括应届大学生急缺的正是有含金量的项目。
+今天，黑马重磅发布的《基于Agent Harness的智能工单项目》正是在这样的背景下研发而来：以真实工单业务为载体，将传统工单+大模型开发+Agent Harness+工程化落地融合，所学皆为企业核心岗位技能。
+[IMG:https://mmbiz.qpic.cn/mmbiz_png/OvnShhIvBxSgUnB7qDNGvibEdAIOtDJfmcNsJVRbomxsPwWYzDHq4YH7p0nsia4PsaMPbPLCiawsO1pGHDiaR5YcAA/640?wx_fmt=png&from=appmsg]
+为什么要开发智能工单项目？
+通过深度调研，我们发现当前大模型岗位求职市场，存在明显的供需错配。
+首先是求职者端，能力远达不到企业需求：
+只会写简单Demo、玩基础RAG调用：很多开发者只掌握裸Prompt，缺少企业级完整LLM工程落地经验，没接触过生产环境的多Agent编排、消息队列解耦、多数据库协同、可观测运维、模型微调全链路。
+面试高频考点缺少项目背书：LangGraph、GraphRAG、Agent Harness、领域微调SFT/DPO、vLLM部署等企业主流生产技术栈，大部分求职者缺少真实业务项目背书，简历只有碎片化小案例。
+市面教程多是玩具Demo：缺少从业务问题出发、经历多轮迭代、包含缺陷优化、数据飞轮闭环的完整商业项目。
+其次是企业需求端，要求变得越来越难落地：
+企业要的是能做大模型业务落地的工程师：要求理解事件驱动、异步解耦、幂等处理、业务本体设计，很多学员缺少完整端到端项目经历，求职没有硬核项目作品。
+业务原型侧同样痛点明确：真实硬件产品工单场景中，大量无效工单流转浪费产研人力，依靠人工做工单分类路由效率低下，传统系统缺少大模型智能分析闭环——这也是企业普遍存在的业务痛点。
+黑马《基于Agent Harness的智能工单项目》应运而生，该项目由研究院核心研发师资团队历时5个月打磨，完整复刻真实产品4轮大版本迭代。不是拼凑案例，而是从业务场景→架构设计→Agent编排→检索增强→图谱能力→技能SOP热更新→领域微调→本地部署上线，反复推演出来的生产级项目。学生可以通过一个完整企业级项目，扎实掌握企业所需的硬技能！
+[IMG:https://mmbiz.qpic.cn/mmbiz_png/OvnShhIvBxSgUnB7qDNGvibEdAIOtDJfmUNLajkWTPDiarV1onFE891AiaFmTsqINlfJJFDibk8w04hGBEl8PpeWxQ/640?wx_fmt=png&from=appmsg]
+这个项目适合哪些人学？
+👉大模型应用开发方向在校生、应届生：想积累生产级LLMAgent完整项目，用于简历与面试，补齐企业工程落地能力；
+👉想要进阶的开发人员：已会基础RAG、简单大模型调用，希望学习LangGraph、GraphRAG、Agent框架、LoRA+DPO微调、本地推理部署整套生产栈；
+👉想转行的职场人：准备冲击大模型应用工程师岗位，但缺少B端商业级项目，需要一套可迁移的业务架构实战经验；
+👉AI应用、后端开发工程师：想学习事件驱动、多存储组合、容器部署、Agent工程化，拓展大模型业务开发能力。
+前提要求：具备Python基础，了解基础数据库、大模型基础概念。
+[IMG:https://mmbiz.qpic.cn/mmbiz_png/OvnShhIvBxSgUnB7qDNGvibEdAIOtDJfmE6GbbhoiaoSOnya37AnozQbbvFXfJxzOPYAXpbOyv4KLbiboerwXfrow/640?wx_fmt=png&from=appmsg]
+基于AgentHarness的智能工单项目
+到底是什么项目？
+智能学习机赛道的痛，从来不是问题太多，而是问题进来了，没人分得清该谁管。
+一台黑马学习机（hm-pad），装着拍照搜题、视频课程、AI 辅导等 20 多个功能模块，几百万学生每天用，问题每天成批出现：拍照闪退、批改误判、视频卡顿、换设备后学习记录不见了……这些反馈最终汇进客服渠道，落成一条条工单（Work Order，企业记录和跟踪客户问题的结构化单据）。
+接住这些工单的是一支外包客服团队：人员流动大、新人上手快，很少有人来得及熟悉全部功能。为了不把事情耽误在错误的人手里，公司定了条严格的规矩——每条工单都要流经产研团队处理。
+这条规矩很快暴露出结构性矛盾，落到工单库的统计上，是三个刺眼的数字：
+[IMG:https://mmbiz.qpic.cn/sz_mmbiz_png/xwgPyC1sM4u0DA8iaicwV6jfhmbyyu5uaZaOG06nAmxytEuARBhRpGv5qBWkZnlG3rI9riaWTObJmYDQevzhCjrSxicgtZmArKjxoRxsfic3bUiaA/640?wx_fmt=png&from=appmsg]
+（点击查看详情）
+· 约30% 是已知问题：旧版本bug 早已在新版本修复，一句升级指引就能关单，却照样在产研队列里排队；
+· 约20% 是用户操作有误：「密码总提示错误」其实是键盘大写锁定开着——不是故障，只差一句指引；
+· 路由全靠人肉：客服选错受理团队是常事，选错一次就多转手一轮。真正需要产研介入的不到一半，却被100% 推到了产研面前。
+黑马工单引擎，就是为了解决这个问题而生的。
+这是我们打造的一套端到端智能工单处理项目：工单创建/ 更新自动触发事件 → 多 Agent 接力分析与决策 → RAG 检索历史经验生成方案 → 结果回写工单，客服确认即自动派单。它不使用大模型做「聊天」，而是让大模型读懂工单、做出判断、给出方案、沉淀经验——让客服从「判断者」变成「确认者」，让产研只看真正需要人的工单。
+而看完本文你会明白，这个项目最值得研究的三件事：
+适用面广：工单是所有 B 端业务的公干，骨架可整体迁移；
+技术新：LangGraph、GraphRAG、Agent Harness、Skill 工程、领域模型微调，全是当下生产栈热点；
+技术全面：消息、四存储、检索增强、Agent 编排、可观测、容器化部署，再到 SFT/DPO 微调与本地推理服务，一个项目串成完整技能树。
+先看这张图，它讲清了项目的边界——我们不动已有的底子，只加装一条智能流水线：
+[IMG:https://mmbiz.qpic.cn/mmbiz_png/xwgPyC1sM4vHpdGHyanRlgJib7Q5nGkViaE8rjZNCVqg3J0HO5lcRYicb6ianBAu6CkkjrdRPhORnTDSiaibeKg24icBNHibYk5z9gxibmE8GE4f6zY4/640?wx_fmt=png&from=appmsg]
+（点击查看详情）
+· 左边（已有底子）：工单创建、状态流转、值班管理、登录权限，本来就在跑，开箱即用；
+· 右边（本期新建）：每当工单创建/ 更新，变更事件自动进入 Kafka，五个 Agent 在后台异步接力分析，AI 分类与方案回流写回这张工单本身，详情页出现「AI 智能分析」卡片，客服一键采纳即自动路由派单，关单后处理经验自动沉淀知识库——一个「有变更 → 异步分析 → 结果回传」的内循环。
+业务流程图
+[IMG:https://mmbiz.qpic.cn/mmbiz_png/xwgPyC1sM4sGDmSPicoaNlKJdibfUn4fCPeAgp48oeXF6YicFadiaqe6d7FiayibGhABGyt71VVKGbUMz4nWHGbOgetCMWoc6LrorNofuwibajwWjg/640?wx_fmt=png&from=appmsg]
+（点击查看详情）
+从流程图中可以看到，人只做两件事：录入与处理。中间两个琥珀色的步骤由系统在背后自动完成：
+1.工单创建的那一刻，业务代码自发一条与数据库变更日志（binlog）格式一致的事件推入Kafka，页面立即返回，不等AI——业务操作与智能处理异步进行、互不阻塞；
+2.后台的Agent链路接力消费这条事件：分流、检索历史经验、生成方案，并把「业务线分类+问题类型+置信度+推荐方案」写回这张工单；
+3.客服刷新详情页，AI卡片已经就绪。
+[IMG:https://mmbiz.qpic.cn/mmbiz_png/xwgPyC1sM4sU73YCJTiaORpDm6IKkHhVCzGecLIlwAb36mGzGHib5LQ2UqC0OhUyocORSILibia4cVSx53ZhibZDCYlsXd6WlBFicNjZkojAV4D60/640?wx_fmt=png&from=appmsg]
+▲客服判断方案可行，点击「一键采纳 AI 方案」：系统按 AI 分类命中角色映射，自动把工单路由给当班的内容运营，并写入带方案摘要的操作日志：
+一句话：进线的是自然语言抱怨，回来的是结构化判断和可执行方案。
+全程事件驱动、闭环回流，故而又快又准。想总览全局？打开处理总览大屏，五个 Agent 的实时状态、成功率、耗时与最新处理记录一目了然：
+[IMG:https://mmbiz.qpic.cn/mmbiz_png/xwgPyC1sM4s4wsd7a5RjmbGMryRRiabgJqaAicPExUru1Bb6S2iaPINq9dd8qLlUYnBibiah9JSJcxJMdbWuSkTlCjqtF0fgBSQUCicktfhbncBE4/640?wx_fmt=png&from=appmsg]
+（点击查看详情）
+工单系统的「路由阶段」——判断一张工单该给谁、是不是已知问题——传统上靠的是人工经验：客服对着20多个功能模块的分类树凭感觉选，选错就转手，转手就积压。人是最灵活的，但也是最贵、最不稳定、无法复制的那一环。
+大模型时代，我们把「判断」这件事从人手里接了过来——不是让模型替人聊天，而是让它在工单进线的同时完成结构化的分析决策。
+改造的关键，是把「听懂人话」拆成了一条可编排、可观测、可回退的流水线：分流交给确定性的状态机，判断交给大模型与检索，确认权始终留给人。这正是大模型对我们这套工单链路的改造。
+技术亮点
+1. 多 Agent 编排：一次接入，双链路分流
+系统没有把「分析一切」塞进一个超长 Prompt，而是拆成5个各司其职的Agent+1个方案回流消费者，用LangGraph（基于状态机的多步骤工作流编排框架）与Kafka消息队列串成两条链路——工单事件进来先按状态分流：待处理走方案推荐，已关单先判是否真正解决，再分别流向经验沉淀或分类话术，结果统一经回流消费者写回这张工单：
+[IMG:https://mmbiz.qpic.cn/sz_mmbiz_png/xwgPyC1sM4vlKF35zxRWvOhphTfvv3CeicGSf01a0WibgWWHxibJfO5Rdx1Ll6iag2YxTLR2Jul4ciaHM3rn7wRibT1AoSnlz2k2VYxSXOwEm5E0M/640?wx_fmt=png&from=appmsg]
+（点击查看详情）
+路由用状态机做确定性分流（不赌模型），需要「读懂内容」的提取、推荐、话术环节才交给大模型。每个环节独立消费、独立扩容，Agent之间不直接调用，全靠Topic传递——某环节要扩容，加消费者实例即可，其他代码一行不动。
+2.RAG混合检索：三路加权+精排，方案有出处
+方案推荐Agent的检索不是「一把梭全文匹配」，而是三路混合检索加权融合：业务文档（0.2）+ 用户补充信息（0.5）+ 历史工单经验（0.3），先由向量化模型（Embedding）做语义召回，再由重排序模型（Rerank）精排，把最相关的经验排到最前，交给大模型基于证据生成方案——方案的置信度与「是否需要人工介入」随结果一起回流，客服看到的每个数字都有出处。
+3.事件解耦与闭环回流：最后一公里写回同一张工单
+业务端自发与数据库binlog格式一致的事件，消费端毫无感知——真实企业用日志采集工具做的事，我们用可复现的方式达成同等契约。方案产出后由独立回流消费者写回工单AI字段，防重复消费靠Redis幂等键（工单号+事件类型），杜绝「一条工单被处理两次」。
+4. 知识图谱GraphRAG：让「关联与影响面」看得见
+向量检索擅长「找相似」，却答不了「这个问题关联哪些设备、影响了几个业务线」。二期我们把工单世界抽象成业务本体——6类实体、5类关系（以「问题类别」为枢纽，核心边「出现于」直连问题与业务线），灌进 Neo4j图数据库。管理员在图谱页里多跳展开，一眼看见跨业务线反复出现的Bug：
+[IMG:https://mmbiz.qpic.cn/sz_mmbiz_png/xwgPyC1sM4tAG76iaibEMtFcIoJA54QWbttARbcFQiaelerc3ibAWvIrgfYrdibjkcFFsTibTedE4kqGjP4Q5OoibAvd4eHJGAibzQdcw1DDZ6SD24I/640?wx_fmt=png&from=appmsg]
+（点击查看详情）
+本体还不是死的：静态类型清单内置，动态实例可在本体管理页增删改、全程审计；新类别由系统在处理工单时自动发现登记——分类体系跟着业务一起长大。
+5.Agent Harness+Skill：经验写成SOP，模型按招出牌
+三期把「固定编排」升级成「自主决策」：给大模型套上Harness（包住模型的执行框架——模型决定调用哪个工具，框架负责执行并控制轮数、超时、降级等边界），工具箱里放着向量检索、图谱查询、工单查询、技能加载、转人工等工具；处理经验沉淀为一个个可渐进加载Skill（SKILL.md技能文档，先给模型一句话简介，需要时再加载正文）：
+[IMG:https://mmbiz.qpic.cn/sz_mmbiz_png/xwgPyC1sM4tIehhYya4licQmjf1SNvpFOPxuMsmIBpOVLLBkcF0YooJvz6OoGiaO0HBiarzYnkWqCO6y4nfO4iaWIuVibOXsOQu3dBUianTVM0eYU/640?wx_fmt=png&from=appmsg]
+（点击查看详情）
+技能管理页把「编辑 →发布→下一单生效」做成运营动作：管理员改完即发布，客服只有查看权。挂载到内容提取、方案推荐、分类话术、派单路由等任一环节，立刻影响模型行为——SOP第一次成为可热更新的生产资料。
+6. 数据飞轮与领域微调：从「用模型」到「造自己的模型」
+前三期跑起来之后，一个隐蔽的瓶颈浮出水面：判断由通用大模型做出——边界样本上分类会飘、置信度不够稳、回复偶尔不合业务规矩，而Prompt的约束是「软」的。四期的答案是领域微调，而且原料恰恰是前三期自己攒下的：回流知识库里的处置经验、本体账本里的分类口径、操作日志里一条条「采纳 / 驳回」构成的偏好信号。
+技术路线三步走：SFT（监督微调）用「工单文本 → 标准判断」的标注样本教模型懂工单语言；LoRA（低秩适配）只训练一小块附加参数，普通显卡也训得动，训完合并回原模型、推理成本几乎不变；DPO（直接偏好优化）再用「好答案 / 差答案」对把模型对齐到业务规矩上——宁可转人工，不许误导用户。配套数据集防泄漏切分、格式转换、混淆矩阵与三阶段指标评估，微调产物经vLLM 本地推理 + LiteLLM网关上线（网关一键切换云端/本地），Langfuse 记录调用轨迹、Locust压测护航。模型的判断准不准，从此不再是选模型的运气，而是可以工程化打磨的对象。
+核心技术栈
+[IMG:https://mmbiz.qpic.cn/mmbiz_png/xwgPyC1sM4ua5MFiakbxTJsWa4VJ2ukEqY0J1BqbhQichekJbVnvYJE5yby5Th1NJx0iaUiaRDqF2e67d5rppibw7TxI87bxlNY6SGevnC0xXbUA/640?wx_fmt=png&from=appmsg]
+项目系统架构图
+[IMG:https://mmbiz.qpic.cn/mmbiz_png/xwgPyC1sM4sqiaFliclEeRWYLNR8eSmn0I8RaMWI9Bpzp7kbNFZKSGoomuoGekXtd35q2JibX1yMR5hHLgBcYQRkItjmJKOIPaibrYOictZ2FjiaM/640?wx_fmt=png&from=appmsg]
+（点击查看详情）
+· 业务应用层：工单管理、智能处理监控、业务本体、Agent Harness四组功能 + 详情页AI卡片与一键采纳；
+· 消息队列层：Kafka事件总线，工单每次创建 / 更新自动产生事件；Agent 层：5个Agent+1个方案回流消费者；
+· 模型服务·微调与部署层：云端四类能力（LLM/Embedding/Rerank/多模态）在线使用；四期加装微调流水线（防泄漏切分→ShareGPT 格式转换 →SFT(LoRA)→DPO→模型合→三阶段评估）与部署服务化（vLLM本地推理·LiteLLM网关·Langfuse观测·Locust压测）
+· 存储与基础设施层·部署形态：前端应用、后端服务、工单处理Agent三个独立容器分别部署，中间件与GPU节点由Docker Compose一键拉起，互不混装、可独立扩缩
+数据的动态流转，看这张调用链路图——从创建到经验回流，八步走完全程：
+[IMG:https://mmbiz.qpic.cn/mmbiz_png/xwgPyC1sM4vQJ8qib8iaat0DxQPaFGmasWjnWCeHUhXiay42UV4PmcFA2nxib9CK04FbXUicx5XS36vL8H4kk2wFF4GRauOZFJPtzEicaU7B1CVm0/640?wx_fmt=png&from=appmsg]
+（点击查看详情）
+[IMG:https://mmbiz.qpic.cn/mmbiz_png/OvnShhIvBxSgUnB7qDNGvibEdAIOtDJfmGODsVOZyPvPicTpEEKnLxSJke4lO94odHEJyrMeicwSGRCbdybRjV7jQ/640?wx_fmt=png&from=appmsg]
+揭秘项目课程核心设计理念
+只要有售前售后服务的公司，都会有工单系统，就会有客服和产研之间存在的低效问题。电商与硬件售后、SaaS客户支持、企业IT运维、内部审批与流程单、门店报障、学习类产品学情反馈……项目可迁移场景非常广泛。
+换掉本体里的实体口径和角色映射表，整条“事件驱动→多Agent分析→回流闭环”的链路可以原样搬走。
+课程特色
+真实业务驱动：基于百万用户学习机工单真实业务，业务场景完整，业务痛点明确；
+四期迭代式教学：跟随产品迭代节奏学习，理解每一项技术是为了解决什么业务短板，知其然更知其所以然；
+完整全技术栈：消息队列、四类存储、Agent编排、RAG混合检索精排、GraphRAG、Harness技能系统、SFT/LoRA/DPO微调、vLLM本地推理、容器化部署、系统监控可观测全部覆盖；
+架构可迁移：工单这套“自然语言进线—分析决策—路由派单—方案回流—经验沉淀”骨架，可迁移到售后、运维、SaaS支持、门店报障等大量B端业务；
+产出完整项目成果：前端、后端、Agent服务、知识库、微调流水线整套可运行工程代码，配套可视化后台、监控大屏、知识图谱、技能管理运营页面。
+课程优势与亮点
+✅不是玩具Demo，复刻企业生产级系统：五层分层架构，Kafka事件驱动异步解耦、Redis幂等防重复消费，多容器独立部署，具备企业系统的可扩容、可回退、可观测特性；
+✅紧跟2025—2026企业主流技术栈：LangGraph多Agent编排、三路加权RAG+Rerank精排、Neo4j GraphRAG动态业务本体、Agent Harness+Skill热更新SOP、SFT-LoRA-DPO领域微调、vLLM本地推理、LiteLLM网关、Langfuse可观测、Locust压测，全部是大厂高频面试技术；
+✅完整数据飞轮闭环：业务产生数据沉淀知识库，沉淀的数据反过来训练微调专属领域模型，实现业务自迭代；
+✅兼顾业务产品视角+工程师视角：不只写代码，讲解业务本体设计、运营后台（本体管理、技能管理）、权限体系，理解大模型系统中人和系统如何协同（AI做分析判断，人保留确认权）；
+✅多存储融合实战：MySQL业务库+Redis缓存+Milvus向量库+Neo4j图数据库，理解不同数据库解决的不同问题；
+✅可迁移业务骨架：学会一套架构，可以适配大量B端智能业务，不局限工单系统本身；
+✅完整模型微调实战：包含数据集防泄漏切分、格式处理、训练评估、本地模型部署全流程，不只是调用公有大模型。
+[IMG:https://mmbiz.qpic.cn/mmbiz_png/OvnShhIvBxSgUnB7qDNGvibEdAIOtDJfmGODsVOZyPvPicTpEEKnLxSJke4lO94odHEJyrMeicwSGRCbdybRjV7jQ/640?wx_fmt=png&from=appmsg]
+学完之后有哪些收获？
+①掌握基于LangGraph的多Agent系统设计、状态机编排，能拆分复杂业务为多个Agent分工协作；
+②精通企业级RAG方案：多路加权混合检索、Rerank重排序，解决检索召回不准的业务问题；
+③掌握GraphRAG知识图谱本体设计，能用图数据库表达业务实体、业务关系；
+④理解Agent Harness工具调用框架，实现Skill技能SOP热更新，实现模型自主工具调用；
+⑤掌握大模型领域微调全流程：SFT监督微调、LoRA低秩训练、DPO偏好对齐，数据集处理、模型评估、vLLM本地推理部署；
+⑥熟练事件驱动架构：Kafka异步消息解耦、幂等性处理、多容器Docker Compose部署；
+⑦具备完整B端大模型项目的架构分析、问题排查、调优能力，拥有一套完整可演示、写简历的生产级项目。
+一句话：一个项目搞定求职大模型核心技术——收获RAG、Agent、微调、模型部署全栈能力，以及完整的企业场景解决方案交付能力。
+凡是有人用自然语言描述问题、需要有人接着处理的业务，都可以用这个项目架构，适用面非常广，并且技术新、技术全面，所以学会这个项目的同学，就业方向也非常多，下面这些都能胜任：
+· LLM应用开发工程师
+· 大模型应用工程师
+· AI后端开发工程师
+· Agent开发工程师
+· RAG开发工程师
+· 企业AI平台开发工程师
+适配行业也非常多：SaaS企业服务、硬件AI售后、ToB智能系统、AI中间件、大模型应用层开发等。
+目前，这个项目大模型就业课中教授，在Agent高阶实战项目阶段，学完Python、后端基础、大模型基础、基础RAG之后学习本项目。
+授课形式：目前用于黑马AI大模型开发学科线下班实战项目；线上课将于2027年1月上线。
+项目课程完整提供全部工程源码、需求文档、架构图、实操作业；课程分为4个迭代阶段逐阶段完成项目，每阶段都有可运行版本，支持随时回退验证。
+播妞想说
+这只是黑马AI大模型开发学科中的一个企业级项目，目前，我们在AI大模型、后端开发领域沉淀大量实战项目库，累计开发15套企业级实战项目。
+AI，正在重新定义程序员的薪资天花板。企业大量高薪招聘的AI+业务复合型人才。我们拒绝玩具Demo，以真实商业业务为原型做项目教学，帮助学员快速积累企业真正需要的工程实战能力，从技术栈、业务经验、项目作品全链路形成人无我有的独特竞争力。
+目前，黑马AI大模型方向学员，普通本科应届生就业均薪在17k+，月薪2w-4w比比皆是！事实证明，我们的课程能让学生成为企业刚需人才！
+如果你也想抓住AI高薪机遇，黑马程序员就是你最好的跳板！
+黑马热门课程全面拥抱AI
+零基础也能学的入门试学班
+扫码免费占座
+👇👇👇
+[IMG:https://mmbiz.qpic.cn/mmbiz_png/OvnShhIvBxSfKrt3E1B0bZITDUjZ6OCSNqo3j8dH9LC533QFX2SzDn3YMK8RRx38yggNtickia1xMcSaibxFeNKVg/640?wx_fmt=other&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1#imgIndex=11]
+乾坤未定，你我皆是黑马
+黑马热门学科全面焕新
+AI开发+AI应用，全覆盖
+线上/线下皆可学，总有一门适合你
+[IMG:https://mmbiz.qpic.cn/sz_mmbiz_png/xwgPyC1sM4u4rxQWjOicFpEIXdgZnIjUr48Fc7xaxwSFbVfibLoTib7Nn3hLqOrKPic26iajDu23doibhCkY4f6441gzTib8hv22ubibY4CDyict0gCg/640?wx_fmt=png&from=appmsg]
+[IMG:https://mmbiz.qpic.cn/mmbiz_gif/OvnShhIvBxTd7bu3ibMGYjWcveXPKksMTFibY1zGbl4jicaSTvUZs45So7lzTh91rUTuibyFNp9eKVBKbPLUtUpxdQ/640?wx_fmt=gif&tp=webp&wxfrom=5&wx_lazy=1#imgIndex=13]

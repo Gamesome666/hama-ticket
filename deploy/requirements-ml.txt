@@ -1,0 +1,13 @@
+# 训练与评估依赖（GPU 节点，不进运行镜像）
+-r requirements.txt
+
+torch==2.12.1
+transformers==5.17.0
+peft==0.21.2
+trl==1.3.0
+datasets==4.8.4
+accelerate==1.11.0
+sentence-transformers==3.2.0
+
+# 压测与观测
+locust==2.37.0

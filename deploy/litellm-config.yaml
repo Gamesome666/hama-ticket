@@ -1,0 +1,48 @@
+# LiteLLM 统一网关：一个 base_url 在「云端 API」和「本地微调模型」之间来回切
+# 启动：docker compose -f deploy/docker-compose.yml --profile gateway up -d litellm
+# 之后业务侧只需 HM_LLM_BASE_URL=http://litellm:4000/v1 + HM_LLM_API_KEY=sk-hm-local
+model_list:
+  # ---- 云端（OpenAI 兼容网关）
+  - model_name: hm-pad-cloud
+    litellm_params:
+      model: openai/deepseek-v4.1-flash
+      api_base: https://opencode.ai/inference/go/openai/v1
+      api_key: os.environ/OPENCODE_API_KEY
+      extra_headers:
+        x-opencode-session: hm-ticket-litellm
+    model_info:
+      description: 云端大模型，冷启动/兜底用
+
+  # ---- 本地 vLLM（LoRA 微调后的工单模型）
+  - model_name: hm-pad-local
+    litellm_params:
+      model: openai/hm-pad-sft
+      api_base: http://vllm:8000/v1
+      api_key: "dummy"
+    model_info:
+      description: 本地微调模型（SFT+DPO adapter）
+
+  # ---- 兜底：超时/失败自动降级到云端
+  - model_name: hm-pad
+    litellm_params:
+      model: openai/hm-pad-sft
+      api_base: http://vllm:8000/v1
+      api_key: "dummy"
+      timeout: 60
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 1
+  fallbacks:
+    - hm-pad-local: [hm-pad-cloud]
+  allowed_fails: 2
+
+litellm_settings:
+  drop_params: true
+  # 观测：把每次 Agent 调用的耗时/成本推到 Langfuse（与业务侧 trace_id 对齐）
+  success_callback: ["langfuse"]
+  failure_callback: ["langfuse"]
+  request_timeout: 90
+
+general_settings:
+  master_key: sk-hm-local
